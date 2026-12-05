@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portofolio personal Fuad Ali Bin Awad Bobsaid — leadership, kreativitas, sejarah, dan ilmu.">
+<title>Fuad Ali Bin Awad Bobsaid — Personal Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#f5f7fb;--surface:#ffffff;--surface-soft:#edf2f8;--ink:#172033;
+  --muted:#68758b;--accent:#2563eb;--accent2:#14b8a6;--line:#e1e7f0;
+  --navy:#101a2d;--shadow:0 18px 50px rgba(23,32,51,.09);--max:1160px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.grain{position:fixed;inset:0;pointer-events:none;opacity:.12;z-index:10;background-image:radial-gradient(#64748b 0.55px,transparent .55px);background-size:7px 7px;mask-image:linear-gradient(to bottom,black,transparent 65%)}
+.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1200px,calc(100% - 28px));z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border:1px solid #ffffffa8;border-radius:18px;background:#ffffffdf;backdrop-filter:blur(18px);box-shadow:0 8px 30px #17203312}
+.brand{font-size:23px;font-weight:800;letter-spacing:-1.8px;color:var(--navy)}
+.navlinks{display:flex;gap:23px;align-items:center}
+.navlinks a{font-size:12px;font-weight:600;color:#536078;transition:.2s}
+.navlinks a:hover{color:var(--accent)}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #cbd7eb;padding:10px 17px;border-radius:999px;color:var(--ink);font-size:12px;font-weight:700;transition:.2s;background:#fff}
+.nav-cta:hover,.btn:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
+.menu{display:none;background:none;border:0;color:var(--ink);font-size:23px}
+.hero{min-height:760px;padding:155px 0 90px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:35px;position:relative}
+.hero-copy{position:relative;z-index:1}
+.eyebrow,.kicker{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
+.hero h1{font:700 clamp(48px,6.3vw,82px)/1.04 'DM Sans',sans-serif;letter-spacing:-4px;margin:20px 0;color:var(--navy)}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{max-width:560px;color:var(--muted);font-size:15px}
+.hero-actions{display:flex;gap:12px;align-items:center;margin-top:28px}
+.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.btn.primary:hover{background:#1d4ed8;color:white}
+.meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;color:#63718a;font-size:10px;font-weight:700}
+.meta span{padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:#ffffffa8}
+.meta span:before{content:'✦';color:var(--accent);margin-right:8px}
+.visual{height:470px;display:grid;place-items:center;position:relative;border:1px solid #dbe5f4;border-radius:34px;background:radial-gradient(circle at 50% 45%,#dceafe 0,#edf4ff 38%,#f9fbff 72%);overflow:hidden}
+.visual:before,.visual:after{content:'';position:absolute;border:1px solid #9bb9eb55;border-radius:50%;width:390px;height:390px}
+.visual:after{width:490px;height:490px;border-style:dashed}
+.halo{position:absolute;width:290px;height:290px;border-radius:50%;border:1px solid #8eafe4;box-shadow:0 0 0 22px #dbeafe70,0 0 0 50px #dbeafe35}
+.halo:before{content:'';position:absolute;inset:24px;border:1px dashed #7da4e0;border-radius:50%}
+.globe{width:205px;height:205px;border-radius:50%;position:relative;z-index:1;background:radial-gradient(circle at 30% 25%,#fff 0,#8fc5ff 15%,#3978d4 46%,#183b77 78%);box-shadow:inset -25px -25px 45px #0b245b88,inset 12px 10px 28px #ffffff9c,0 30px 65px #1d4e9b35;animation:float 7s ease-in-out infinite}
+.globe:before{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(0deg,transparent 0 25px,#ffffff25 26px 27px),repeating-linear-gradient(90deg,transparent 0 25px,#ffffff25 26px 27px);mask-image:radial-gradient(circle,#000 60%,transparent 72%)}
+.globe:after{content:'✦';position:absolute;right:25px;top:28px;font-size:34px;color:#fff;filter:drop-shadow(0 0 12px #fff)}
+.orbit{position:absolute;width:370px;height:120px;border:1px solid #4d83d477;border-radius:50%;transform:rotate(-24deg);animation:orbit 18s linear infinite}
+.orbit.two{width:410px;height:155px;transform:rotate(58deg);border-color:#14b8a655;animation-direction:reverse}
+.orbit-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--accent2);box-shadow:0 0 15px #14b8a6;top:44px;left:24px}
+.float-card{position:absolute;padding:12px 15px;border:1px solid #dce6f5;border-radius:14px;background:#ffffffed;box-shadow:var(--shadow);font-size:10px;color:#66738a}
+.float-card b{display:block;font-size:14px;color:var(--navy);margin-bottom:2px}
+.fc1{top:55px;right:18px}.fc2{bottom:55px;left:18px}
+.scroll{position:absolute;bottom:25px;left:50%;font-size:9px;color:#8490a4;letter-spacing:2px}
+.section{padding:82px 0}
+.section-head{margin-bottom:30px}
+.section h2{font:700 clamp(32px,4vw,46px) 'DM Sans',sans-serif;letter-spacing:-1.8px;margin:8px 0;color:var(--navy)}
+.section h2 em{color:var(--accent);font-style:normal}
+.section-intro{color:var(--muted);max-width:600px;font-size:14px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{border:1px solid var(--line);border-radius:22px;background:var(--surface);padding:29px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.panel:after{content:'';position:absolute;width:150px;height:150px;border-radius:50%;right:-85px;top:-90px;background:#dbeafe80;filter:blur(5px)}
+.panel h3{font-size:20px;letter-spacing:-.5px;margin:0 0 12px;color:var(--navy)}
+.panel p{color:var(--muted);font-size:13px;margin:0}
+.quote{font-size:18px;font-weight:700;line-height:1.5;color:var(--accent);margin-top:22px}
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.experience{display:flex;gap:16px}
+.year{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.7px;min-width:82px;padding-top:5px}
+.exp-line{width:2px;background:linear-gradient(var(--accent),#dbeafe);position:relative;border-radius:3px}
+.exp-line:before{content:'';position:absolute;top:7px;left:-4px;width:10px;height:10px;background:var(--accent);border:2px solid white;border-radius:50%;box-shadow:0 0 0 3px #dbeafe}
+.experience h3{font-size:17px;margin:0 0 6px;color:var(--navy)}
+.experience p{color:var(--muted);font-size:12px;margin:0}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.chip{min-height:132px;border:1px solid var(--line);border-radius:18px;padding:19px;background:var(--surface);transition:.25s;box-shadow:0 8px 25px #17203308}
+.chip:hover{transform:translateY(-5px);border-color:#9bb9eb;box-shadow:var(--shadow)}
+.chip .ico{font-size:22px;color:var(--accent)}
+.chip h3{font-size:15px;margin:10px 0 4px;color:var(--navy)}
+.chip p{font-size:11px;color:var(--muted);margin:0}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:17px 35px}
+.skill-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:8px}
+.skill-top span:last-child{color:var(--accent)}
+.track{height:6px;border-radius:9px;background:#e9eef6;overflow:hidden}
+.track i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:9px}
+.skill-note{font-size:10px;color:#8a95a8;margin-top:20px}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.project{min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
+.project .num{font-size:30px;font-weight:800;color:#b5c9e9;letter-spacing:-2px}
+.project h3{font-size:19px;margin:12px 0 5px}
+.project p{font-size:12px;color:var(--muted);margin:0}
+.project small{color:var(--accent);font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.contact{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;background:var(--navy);border-color:var(--navy);padding:42px}
+.contact:after{background:#2563eb44;width:260px;height:260px;right:-120px;top:-130px}
+.contact h2{font-size:clamp(36px,5vw,56px);color:white}
+.contact h2 em{color:#8db8ff!important;font-style:normal}
+.contact .kicker{color:#8db8ff}
+.contact .section-intro{color:#bdc8da}
+.contact-links{display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+.contact-links a{padding:14px 16px;border:1px solid #ffffff30;border-radius:12px;color:#e2eaf6;font-size:12px;transition:.2s;background:#ffffff0a}
+.contact-links a:hover{color:white;border-color:#8db8ff;background:#ffffff15}
+.footer{border-top:1px solid var(--line);padding:24px 0;color:#8490a4;font-size:10px;letter-spacing:.8px;display:flex;justify-content:space-between}
+.footer b{color:var(--navy);font-weight:800}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s,transform .65s}
+.reveal.show{opacity:1;transform:none}
+@keyframes float{0%,100%{transform:translateY(0) rotateY(-10deg)}50%{transform:translateY(-13px) rotateY(10deg)}}
+@keyframes orbit{to{transform:rotate(336deg)}}
+@media(max-width:800px){
+ .navlinks{display:none;position:absolute;top:60px;left:0;right:0;padding:18px;background:#fff;border:1px solid var(--line);border-radius:16px;flex-direction:column;gap:16px;box-shadow:var(--shadow)}
+ .navlinks.open{display:flex}.menu{display:block}.nav-cta{display:none}
+ .hero{grid-template-columns:1fr;padding-top:130px;min-height:auto}.hero-copy{text-align:center}
+ .hero p{margin-inline:auto}.hero-actions,.meta{justify-content:center}.visual{height:380px}
+ .about-grid,.timeline,.contact{grid-template-columns:1fr}.chips{grid-template-columns:repeat(2,1fr)}
+ .projects{grid-template-columns:1fr 1fr}.section{padding:64px 0}
+}
+@media(max-width:480px){
+ .wrap{width:calc(100% - 30px)}.hero h1{font-size:48px;letter-spacing:-2.5px}
+ .hero{padding-top:120px}.visual{height:320px}.visual:before{width:280px;height:280px}.visual:after{width:350px;height:350px}
+ .halo{width:220px;height:220px}.globe{width:150px;height:150px}
+ .orbit{width:270px;height:90px}.orbit.two{width:300px;height:115px}
+ .float-card{font-size:9px;padding:9px 11px}.fc1{top:18px}.fc2{bottom:25px}
+ .chips{gap:8px}.chip{padding:14px;min-height:125px}.chip h3{font-size:14px}
+ .skills{grid-template-columns:1fr}.projects{grid-template-columns:1fr}
+ .panel{padding:22px}.contact{padding:25px}.footer{gap:10px;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+}
+
+</style></head>
+<body><div class="grain"></div>
+<nav class="nav"><a class="brand" href="#home">FA<span style="color:#f3eee5">.</span></a><div class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#interests">Interests</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div><a class="nav-cta" href="#contact">Let's connect ↗</a><button class="menu" id="menu" aria-label="Buka navigasi">☰</button></nav>
+<main>
+<section class="hero wrap" id="home"><div class="hero-copy reveal"><div class="eyebrow">Personal Portfolio · Surabaya, Indonesia</div><h1>Fuad Ali Bin<br><em>Awad Bobsaid.</em></h1><p>Seorang pembelajar yang tertarik pada kepemimpinan, kreativitas, sejarah, dan ilmu Islam. Terus bertumbuh, membangun pengalaman, dan berkontribusi untuk sekitar.</p><div class="hero-actions"><a class="btn primary" href="#about">Explore my portfolio ↗</a><a class="btn" href="#experience">My journey</a></div><div class="meta"><span>Student & Organization Enthusiast</span><span>Knowledge · Progress · Contribution</span></div></div>
+<div class="visual reveal" aria-label="Ilustrasi globe tiga dimensi"><div class="halo"></div><div class="orbit"><i class="orbit-dot"></i></div><div class="orbit two"></div><div class="globe"></div><div class="float-card fc1"><b>Curiosity</b>Explore ideas & history</div><div class="float-card fc2"><b>Leadership</b>Learn by contributing</div></div><div class="scroll">SCROLL TO EXPLORE ↓</div></section>
+<section class="section wrap" id="about"><div class="section-head reveal"><div class="kicker">01 — Who I am</div><h2>About <em style="color:var(--gold2)">Me</em></h2><p class="section-intro">Mengenal perjalanan, nilai, dan hal-hal yang mendorong saya untuk terus berkembang.</p></div><div class="about-grid"><article class="panel reveal"><h3>A lifelong learner.</h3><p>Saya Fuad Ali Bin Awad Bobsaid, pelajar dari Surabaya yang memiliki ketertarikan pada pengembangan diri, organisasi, kreativitas, dan wawasan global. Saya senang mempelajari hal baru serta mengubah pengetahuan menjadi kontribusi yang bermanfaat.</p><div class="quote">“Learn with purpose. Lead with integrity. Contribute with meaning.”</div></article><article class="panel reveal"><h3>My direction</h3><p>Saya ingin terus mengembangkan kemampuan komunikasi, kepemimpinan, bahasa, dan pemahaman keislaman. Bagi saya, proses belajar tidak berhenti di ruang kelas—pengalaman dan kolaborasi juga merupakan bagian penting dari pertumbuhan.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:22px"><span class="btn">Curious mind</span><span class="btn">Growth mindset</span><span class="btn">Purpose driven</span></div></article></div></section>
+<section class="section wrap" id="experience"><div class="section-head reveal"><div class="kicker">02 — The journey</div><h2>Experience & <em style="color:var(--gold2)">Leadership</em></h2><p class="section-intro">Pengalaman organisasi yang membentuk cara saya bekerja sama, berkomunikasi, dan bertanggung jawab.</p></div><div class="timeline"><article class="panel experience reveal"><div class="year">2025–2026</div><div class="exp-line"></div><div><h3>Ketua OSIS Putra</h3><p>SMA Al Irsyad Surabaya (SMASYAD). Mendapat pengalaman memimpin organisasi siswa, berkoordinasi dengan tim, dan menjalankan program kerja.</p></div></article><article class="panel experience reveal"><div class="year">Present</div><div class="exp-line"></div><div><h3>Aktif di Pemuda Al Irsyad Surabaya</h3><p>Terlibat dalam kegiatan organisasi kepemudaan, membangun kolaborasi, serta mengembangkan tanggung jawab dan kepedulian sosial.</p></div></article>
+<article class="panel experience reveal"><div class="year">Present</div><div class="exp-line"></div><div><h3>Anggota HIMO Kota Surabaya — Bidang Keagamaan</h3><p>Aktif sebagai anggota bidang keagamaan, berkontribusi dalam mendukung keberlangsungan kegiatan HIMO, mempererat kebersamaan antaranggota, serta menumbuhkan nilai-nilai spiritual dan kepedulian dalam lingkungan organisasi.</p></div></article></div></section>
+<section class="section wrap" id="interests"><div class="section-head reveal"><div class="kicker">03 — What inspires me</div><h2>Areas of <em style="color:var(--gold2)">Interest</em></h2><p class="section-intro">Bidang yang ingin saya pelajari lebih dalam dan kembangkan dari waktu ke waktu.</p></div><div class="chips"><article class="chip reveal"><div class="ico">✳</div><h3>Graphic Design</h3><p>Visual communication & creative ideas</p></article><article class="chip reveal"><div class="ico">▣</div><h3>Video Editing</h3><p>Visual storytelling & content</p></article><article class="chip reveal"><div class="ico">۞</div><h3>Islamic Knowledge</h3><p>Learning, reflection & dakwah</p></article><article class="chip reveal"><div class="ico">⌘</div><h3>History</h3><p>Civilizations & historical insight</p></article><article class="chip reveal"><div class="ico">⇄</div><h3>Diplomacy & Negotiation</h3><p>Dialogue & mutual understanding</p></article><article class="chip reveal"><div class="ico">♜</div><h3>Leadership</h3><p>Teamwork & organizational management</p></article><article class="chip reveal"><div class="ico">文</div><h3>Languages</h3><p>Polyglot journey & communication</p></article><article class="chip reveal"><div class="ico">◎</div><h3>Personal Growth</h3><p>Discipline, curiosity & lifelong learning</p></article></div></section>
+<section class="section wrap" id="skills"><div class="section-head reveal"><div class="kicker">04 — Continuous growth</div><h2>Skills I'm <em style="color:var(--gold2)">Developing</em></h2><p class="section-intro">Fokus pengembangan kemampuan saat ini. Daftar ini menggambarkan area belajar, bukan penilaian tingkat keahlian.</p></div><div class="panel reveal"><div class="skills"><div><div class="skill-top"><span>Graphic Design</span><span>Developing</span></div><div class="track"><i style="--w:65%"></i></div></div><div><div class="skill-top"><span>Video Editing</span><span>Developing</span></div><div class="track"><i style="--w:60%"></i></div></div><div><div class="skill-top"><span>Communication</span><span>Developing</span></div><div class="track"><i style="--w:68%"></i></div></div><div><div class="skill-top"><span>Leadership</span><span>Experience-based</span></div><div class="track"><i style="--w:70%"></i></div></div><div><div class="skill-top"><span>Organization Management</span><span>Developing</span></div><div class="track"><i style="--w:65%"></i></div></div><div><div class="skill-top"><span>Foreign Languages</span><span>Learning</span></div><div class="track"><i style="--w:45%"></i></div></div></div><div class="skill-note">Visual bars are illustrative learning-focus indicators, not certified proficiency scores.</div></div></section>
+<section class="section wrap" id="projects"><div class="section-head reveal"><div class="kicker">05 — Selected work</div><h2>Projects & <em style="color:var(--gold2)">Activities</em></h2><p class="section-intro">Ruang untuk menampilkan karya, dokumentasi kegiatan, dan pencapaian yang akan terus bertambah.</p></div><div class="projects"><article class="panel project reveal"><div class="num">01</div><div><small>Organization</small><h3>OSIS Leadership</h3><p>Program kerja, koordinasi tim, dan pengalaman memimpin organisasi siswa.</p></div></article><article class="panel project reveal"><div class="num">02</div><div><small>Community</small><h3>HIMO Surabaya & Pemuda Al Irsyad</h3><p>Keterlibatan dalam kegiatan komunitas HIMO Kota Surabaya bersama Pemuda Al Irsyad Surabaya, dengan semangat kolaborasi, kebersamaan, dan kontribusi positif.</p></div></article><article class="panel project reveal"><div class="num">03</div><div><small>Creative work</small><h3>Design & Video</h3><p>Tempat untuk menambahkan desain, video, dan proyek kreatif pilihan.</p></div></article></div></section>
+<section class="section wrap" id="contact"><div class="panel contact reveal"><div><div class="kicker">06 — Get in touch</div><h2>Let's create<br><em style="color:var(--gold2)">something meaningful.</em></h2><p class="section-intro">Terbuka untuk belajar, bertukar ide, berkolaborasi, dan membangun koneksi yang positif.</p></div><div class="contact-links"><a href="mailto:fuad.bobsaid13@gmail.com">✉ &nbsp; Email — fuad.bobsaid13@gmail.com</a><a href="https://www.instagram.com/fuadbobsaid.28/" target="_blank" rel="noopener noreferrer">◎ &nbsp; Instagram — @fuadbobsaid.28</a></div></div></section>
+</main><footer class="footer wrap"><span>© <span id="year"></span> <b>Fuad Ali Bin Awad Bobsaid</b></span><span>KNOWLEDGE · PROGRESS · CONTRIBUTION</span></footer>
+<script>
+const menu=document.getElementById('menu'),links=document.getElementById('navlinks');menu.addEventListener('click',()=>links.classList.toggle('open'));links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));document.getElementById('year').textContent=new Date().getFullYear();const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script></body></html>
